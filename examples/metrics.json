@@ -1,0 +1,78 @@
+{
+  "overall": {
+    "rows": 1008,
+    "wape": 0.1409,
+    "seasonal_wape": 0.2277,
+    "bias": -0.0123,
+    "interval_coverage": 0.7927,
+    "interval_width": 18.93
+  },
+  "by_horizon": {
+    "1\u20137": {
+      "rows": 504,
+      "wape": 0.1454,
+      "seasonal_wape": 0.2315,
+      "bias": -0.0208,
+      "interval_coverage": 0.7778,
+      "interval_width": 19.17
+    },
+    "8\u201314": {
+      "rows": 504,
+      "wape": 0.1363,
+      "seasonal_wape": 0.2237,
+      "bias": -0.0036,
+      "interval_coverage": 0.8075,
+      "interval_width": 18.7
+    }
+  },
+  "by_origin": {
+    "267": {
+      "rows": 168,
+      "wape": 0.1306,
+      "seasonal_wape": 0.2088,
+      "bias": -0.0095,
+      "interval_coverage": 0.756,
+      "interval_width": 17.96
+    },
+    "281": {
+      "rows": 168,
+      "wape": 0.1541,
+      "seasonal_wape": 0.2372,
+      "bias": -0.0621,
+      "interval_coverage": 0.8155,
+      "interval_width": 20.03
+    },
+    "295": {
+      "rows": 168,
+      "wape": 0.1466,
+      "seasonal_wape": 0.223,
+      "bias": 0.0313,
+      "interval_coverage": 0.7976,
+      "interval_width": 18.57
+    },
+    "309": {
+      "rows": 168,
+      "wape": 0.1382,
+      "seasonal_wape": 0.2251,
+      "bias": 0.0117,
+      "interval_coverage": 0.8214,
+      "interval_width": 19.56
+    },
+    "323": {
+      "rows": 168,
+      "wape": 0.1388,
+      "seasonal_wape": 0.235,
+      "bias": -0.012,
+      "interval_coverage": 0.8095,
+      "interval_width": 19.17
+    },
+    "337": {
+      "rows": 168,
+      "wape": 0.1369,
+      "seasonal_wape": 0.2357,
+      "bias": -0.0324,
+      "interval_coverage": 0.756,
+      "interval_width": 18.31
+    }
+  }
+}
