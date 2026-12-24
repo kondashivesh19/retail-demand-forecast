@@ -2,6 +2,8 @@
 
 [![Checks](https://github.com/kondashivesh19/retail-demand-forecast/actions/workflows/checks.yml/badge.svg)](https://github.com/kondashivesh19/retail-demand-forecast/actions/workflows/checks.yml)
 
+**Start here:** [backtest results](examples/metrics.json). Compare the 14-day forecast with a seasonal-naïve baseline and check interval coverage across simulated products.
+
 ## Overview
 
 A 14-day demand forecasting pipeline for inventory planning. Given daily unit sales and known promotions, it forecasts each product's median demand and an uncertainty interval. A rolling backtest compares the model with a seasonal-naïve baseline using only information available on each forecast date.
