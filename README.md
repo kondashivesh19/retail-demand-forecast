@@ -1,5 +1,7 @@
 # Retail Demand Forecast
 
+[![Checks](https://github.com/kondashivesh19/retail-demand-forecast/actions/workflows/checks.yml/badge.svg)](https://github.com/kondashivesh19/retail-demand-forecast/actions/workflows/checks.yml)
+
 ## Overview
 
 A 14-day demand forecasting pipeline for inventory planning. Given daily unit sales and known promotions, it forecasts each product's median demand and an uncertainty interval. A rolling backtest compares the model with a seasonal-naïve baseline using only information available on each forecast date.
@@ -56,4 +58,4 @@ The simulator has recurring weekly demand, planned promotions, and gradual trend
 
 ## Continuous integration
 
-The [GitHub Actions template](ci/checks.yml) runs Ruff, pytest, and the demo on Python 3.14. GitHub activates it when it is committed at `.github/workflows/checks.yml`.
+[GitHub Actions](https://github.com/kondashivesh19/retail-demand-forecast/actions/workflows/checks.yml) installs dependencies, checks formatting and lint, runs the test suite, executes the demo, and uploads the resulting artifacts.
