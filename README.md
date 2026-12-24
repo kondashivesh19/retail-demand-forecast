@@ -1,8 +1,22 @@
 # Retail Demand Forecast
 
-Produce 14-day unit-demand forecasts for a multi-product retailer. The forecast provides a median estimate for planning and a calibrated uncertainty range for identifying products that need closer inventory review.
+## Overview
 
-## Backtest
+A 14-day demand forecasting pipeline for inventory planning. Given daily unit sales and known promotions, it forecasts each product's median demand and an uncertainty interval. A rolling backtest compares the model with a seasonal-naïve baseline using only information available on each forecast date.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Sales history and promotion schedule] --> B[Features available at forecast origin]
+    B --> C[Direct horizon quantile models]
+    C --> D[Recent closed windows for interval calibration]
+    D --> E[14-day forecasts and rolling backtest]
+```
+
+The model fits three gradient-boosted quantile models across horizons using trailing sales, the future weekday, and scheduled promotions. A seasonal-naïve comparison repeats the most recent observation for the target weekday. At each origin, training ends before two closed calibration windows. Calibration uses the outward error of the estimated lower and upper quantiles to widen the band. The reported coverage is empirical because adjacent retail observations are dependent.
+
+## Results
 
 Six rolling forecast origins evaluate 12 product series over non-overlapping 14-day periods. All 1,008 observations are simulated.
 
@@ -16,17 +30,11 @@ Six rolling forecast origins evaluate 12 product series over non-overlapping 14-
 
 [Full metrics by origin and horizon](examples/metrics.json)
 
-## Forecast design
+## Use and impact
 
-```mermaid
-flowchart LR
-    A[Sales history and promotion schedule] --> B[Features available at forecast origin]
-    B --> C[Direct horizon quantile models]
-    C --> D[Recent closed windows for interval calibration]
-    D --> E[14-day forecasts and rolling backtest]
-```
+A retail planner can use the median forecast as a demand estimate and a wide interval as a signal to review inventory or promotion assumptions. On the seeded backtest, the model improved weighted absolute percentage error by **8.68 percentage points**. The exported CSV supports product- and horizon-level error review.
 
-The model trains three gradient-boosted trees across horizons using trailing sales, the future weekday, and scheduled promotions. A seasonal-naïve comparison repeats the most recent observation for the target weekday. At each origin, training ends before two closed calibration windows. Calibration uses the outward error of the estimated lower and upper quantiles to widen the band. The reported coverage is empirical because adjacent retail observations are dependent.
+Sales can understate demand when an item is out of stock. This demo uses simulated demand. Applying it to store data requires stock availability and a reliable promotion calendar.
 
 ## Run
 
